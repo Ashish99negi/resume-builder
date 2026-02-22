@@ -104,7 +104,7 @@ import { ResumeStore } from '../../../core/store/resume.store.store';
             <div *ngFor="let project of projects()" class="project-card">
               <h3 class="project-title">{{ project.name }}</h3>
               <p class="project-desc" *ngIf="project.description">{{ project.description }}</p>
-              <div class="project-tech" *ngIf="project.technologies?.length > 0">
+              <div class="project-tech" *ngIf="project.technologies?.length">
                 <span *ngFor="let tech of project.technologies" class="tech-badge">{{ tech }}</span>
               </div>
             </div>

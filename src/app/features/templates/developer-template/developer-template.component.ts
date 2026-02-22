@@ -78,7 +78,7 @@ import { Skill } from '../../../core/models/resume.model';
               </span>
             </div>
             <p class="project-desc" *ngIf="project.description">{{ project.description }}</p>
-            <div class="project-tech" *ngIf="project.technologies?.length > 0">
+            <div class="project-tech" *ngIf="project.technologies?.length">
               <strong>Technologies:</strong>
               <span *ngFor="let tech of project.technologies; let last = last">
                 {{ tech }}<span *ngIf="!last">, </span>
