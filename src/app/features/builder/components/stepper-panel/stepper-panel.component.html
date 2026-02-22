@@ -1,0 +1,44 @@
+<div class="stepper-container">
+
+  <div class="stepper-header">
+    <div class="logo">
+      <mat-icon class="logo-icon">description</mat-icon>
+      <span class="logo-text">Resume Builder</span>
+    </div>
+  </div>
+
+  <div class="steps-list">
+    @for (step of steps; track step.id) {
+      <div
+        class="step-item"
+        [class.active]="isStepActive(step.id)"
+        [class.completed]="isStepCompleted(step.id)"
+        (click)="selectStep(step.id)">
+
+        <div class="step-indicator">
+          <div class="step-number">
+            @if (isStepCompleted(step.id)) {
+              <mat-icon class="check-icon">check</mat-icon>
+            } @else {
+              <span>{{ step.number }}</span>
+            }
+          </div>
+          @if (!$last) {
+            <div class="step-line"></div>
+          }
+        </div>
+
+        <div class="step-content">
+          <span class="step-label">{{ step.label }}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="stepper-footer">
+    <button mat-button class="footer-button" (click)="onStartOver()">
+      <mat-icon>restart_alt</mat-icon>
+      <span>Start Over</span>
+    </button>
+  </div>
+</div>

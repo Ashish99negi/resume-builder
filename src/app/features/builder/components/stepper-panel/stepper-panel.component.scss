@@ -1,0 +1,149 @@
+.stepper-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2rem 1.5rem;
+}
+
+.stepper-header {
+  margin-bottom: 3rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: white;
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+}
+
+.steps-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.step-item {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &.active {
+    background: rgba(255, 255, 255, 0.1);
+
+    .step-number {
+      background: white;
+      color: #2C3E50;
+      border-color: white;
+    }
+
+    .step-label {
+      color: white;
+      font-weight: 600;
+    }
+  }
+
+  &.completed {
+    .step-number {
+      background: #10B981;
+      border-color: #10B981;
+    }
+
+    .step-line {
+      background: #10B981;
+    }
+  }
+}
+
+.step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.step-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.check-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: white;
+}
+
+.step-line {
+  width: 2px;
+  flex: 1;
+  min-height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0.25rem 0;
+  transition: background 0.3s ease;
+}
+
+.step-content {
+  display: flex;
+  align-items: center;
+  padding-top: 0.5rem;
+}
+
+.step-label {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.2s ease;
+}
+
+.stepper-footer {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-button {
+  width: 100%;
+  color: rgba(255, 255, 255, 0.8) !important;
+  justify-content: flex-start;
+  padding: 0.75rem 1rem;
+
+  mat-icon {
+    margin-right: 0.75rem;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white !important;
+  }
+}

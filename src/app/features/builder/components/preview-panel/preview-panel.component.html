@@ -1,0 +1,41 @@
+<div class="preview-panel">
+
+  <div class="preview-header">
+    <h3 class="preview-title">Preview</h3>
+
+  </div>
+
+  <div class="preview-thumbnail" (click)="openFullPreview()">
+    <div class="thumbnail-container">
+      @switch (resumeStore.selectedTemplate()) {
+        @case ('modern') {
+          <app-modern-template></app-modern-template>
+        }
+        @case ('classic') {
+          <app-classic-template></app-classic-template>
+        }
+        @case ('minimal') {
+          <app-minimal-template></app-minimal-template>
+        }
+        @case ('creative') {
+          <app-creative-template></app-creative-template>
+        }
+        @default {
+          <app-modern-template></app-modern-template>
+        }
+      }
+    </div>
+
+    <div class="thumbnail-overlay">
+      <div class="zoom-icon">
+        <mat-icon>search</mat-icon>
+        <span>Click to preview</span>
+      </div>
+    </div>
+  </div>
+
+  <button mat-stroked-button class="change-template-btn" (click)="openFullPreview()">
+    <mat-icon>visibility</mat-icon>
+    View Full Preview
+  </button>
+</div>

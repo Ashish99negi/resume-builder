@@ -1,0 +1,83 @@
+<form [formGroup]="personalInfoForm" class="personal-info-form">
+  <div class="form-grid">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Full Name</mat-label>
+      <input matInput formControlName="fullName" placeholder="John Doe" required>
+      <mat-icon matPrefix>person</mat-icon>
+      @if (personalInfoForm.get('fullName')?.hasError('required')) {
+        <mat-error>Full name is required</mat-error>
+      }
+      @if (personalInfoForm.get('fullName')?.hasError('minlength')) {
+        <mat-error>Name must be at least 2 characters</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Professional Title</mat-label>
+      <input matInput formControlName="title" placeholder="Software Engineer" required>
+      <mat-icon matPrefix>work</mat-icon>
+      @if (personalInfoForm.get('title')?.hasError('required')) {
+        <mat-error>Professional title is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" placeholder="john@example.com" required>
+      <mat-icon matPrefix>email</mat-icon>
+      @if (personalInfoForm.get('email')?.hasError('required')) {
+        <mat-error>Email is required</mat-error>
+      }
+      @if (personalInfoForm.get('email')?.hasError('email')) {
+        <mat-error>Invalid email format</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>Phone</mat-label>
+      <input matInput type="tel" formControlName="phone" placeholder="+1 (555) 123-4567" required>
+      <mat-icon matPrefix>phone</mat-icon>
+      @if (personalInfoForm.get('phone')?.hasError('required')) {
+        <mat-error>Phone is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Location</mat-label>
+      <input matInput formControlName="location" placeholder="New York, NY">
+      <mat-icon matPrefix>location_on</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>LinkedIn URL</mat-label>
+      <input matInput formControlName="linkedin" placeholder="https://linkedin.com/in/johndoe">
+      <mat-icon matPrefix>link</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>GitHub URL</mat-label>
+      <input matInput formControlName="github" placeholder="https://github.com/johndoe">
+      <mat-icon matPrefix>code</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>Website</mat-label>
+      <input matInput formControlName="website" placeholder="https://johndoe.com">
+      <mat-icon matPrefix>language</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Professional Summary</mat-label>
+      <textarea
+        matInput
+        formControlName="summary"
+        placeholder="Brief description of your professional background and goals..."
+        rows="5"
+        maxlength="500">
+      </textarea>
+      <mat-icon matPrefix>article</mat-icon>
+      <mat-hint align="end">{{ getCharacterCount('summary') }}/500</mat-hint>
+    </mat-form-field>
+  </div>
+</form>

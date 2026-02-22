@@ -1,0 +1,64 @@
+<div class="form-section">
+  <div class="section-header">
+    <h2 class="section-title">What are your key skills?</h2>
+    <p class="section-description">Add skills that are relevant to the jobs you're targeting.</p>
+  </div>
+
+  <div class="add-skill-section">
+    <form [formGroup]="skillForm" class="inline-form" (ngSubmit)="addSkill()">
+      <div class="inline-fields">
+        <div class="form-field flex-2">
+          <label class="field-label">SKILL NAME *</label>
+          <input
+            type="text"
+            class="field-input"
+            formControlName="name"
+            placeholder="e.g., JavaScript, Project Management"
+            (keypress)="onKeyPress($event)">
+        </div>
+
+        <div class="form-field flex-1">
+          <label class="field-label">LEVEL</label>
+          <select class="field-input" formControlName="level">
+            @for (level of skillLevels; track level.value) {
+              <option [value]="level.value">{{ level.label }}</option>
+            }
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="add-btn"
+          [disabled]="!skillForm.valid">
+          Add
+        </button>
+      </div>
+    </form>
+  </div>
+
+  @if (skills.length === 0) {
+    <div class="empty-prompt">
+      <p>No skills added yet. Add your first skill above.</p>
+    </div>
+  } @else {
+    <div class="skills-display">
+      <div class="skills-grid">
+        @for (skill of skills; track skill.id) {
+          <div class="skill-tag">
+            <span class="skill-name">{{ skill.name }}</span>
+            @if (skill.level && skill.level !== 'intermediate') {
+              <span class="skill-level">{{ skill.level }}</span>
+            }
+            <button
+              class="skill-remove"
+              (click)="removeSkill(skill.id)"
+              type="button">
+              ×
+            </button>
+          </div>
+        }
+      </div>
+      <p class="skills-count">{{ skills.length }} skill{{ skills.length !== 1 ? 's' : '' }} added</p>
+    </div>
+  }
+</div>

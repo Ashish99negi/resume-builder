@@ -1,0 +1,107 @@
+<div class="form-section">
+
+  <div class="section-header">
+    <h2 class="section-title">Let's start with your header</h2>
+    <p class="section-description">Include your full name and multiple ways for employers to reach you.</p>
+  </div>
+
+  <form [formGroup]="personalInfoForm" class="clean-form">
+
+    <div class="form-row">
+      <div class="form-field">
+        <label class="field-label">FULL NAME *</label>
+        <input
+          type="text"
+          class="field-input"
+          formControlName="fullName"
+          placeholder="John Doe">
+        @if (personalInfoForm.get('fullName')?.touched && personalInfoForm.get('fullName')?.hasError('required')) {
+          <span class="field-error">Full name is required</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label class="field-label">PROFESSIONAL TITLE *</label>
+        <input
+          type="text"
+          class="field-input"
+          formControlName="title"
+          placeholder="Software Engineer">
+        @if (personalInfoForm.get('title')?.touched && personalInfoForm.get('title')?.hasError('required')) {
+          <span class="field-error">Title is required</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label class="field-label">CITY</label>
+        <input
+          type="text"
+          class="field-input"
+          formControlName="location"
+          placeholder="New York">
+      </div>
+
+      <div class="form-field">
+        <label class="field-label">PHONE *</label>
+        <input
+          type="tel"
+          class="field-input"
+          formControlName="phone"
+          placeholder="+1 (555) 123-4567">
+        @if (personalInfoForm.get('phone')?.touched && personalInfoForm.get('phone')?.hasError('required')) {
+          <span class="field-error">Phone is required</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-field full-width">
+        <label class="field-label">EMAIL *</label>
+        <input
+          type="email"
+          class="field-input"
+          formControlName="email"
+          placeholder="john.doe@example.com">
+        @if (personalInfoForm.get('email')?.touched && personalInfoForm.get('email')?.hasError('required')) {
+          <span class="field-error">Email is required</span>
+        }
+        @if (personalInfoForm.get('email')?.touched && personalInfoForm.get('email')?.hasError('email')) {
+          <span class="field-error">Invalid email format</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label class="field-label">LINKEDIN</label>
+        <input
+          type="url"
+          class="field-input"
+          formControlName="linkedin"
+          placeholder="linkedin.com/in/johndoe">
+      </div>
+
+      <div class="form-field">
+        <label class="field-label">GITHUB</label>
+        <input
+          type="url"
+          class="field-input"
+          formControlName="github"
+          placeholder="github.com/johndoe">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-field full-width">
+        <label class="field-label">WEBSITE</label>
+        <input
+          type="url"
+          class="field-input"
+          formControlName="website"
+          placeholder="https://johndoe.com">
+      </div>
+    </div>
+  </form>
+</div>

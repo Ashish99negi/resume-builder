@@ -1,0 +1,24 @@
+<div class="builder-container">
+  <div class="three-panel-layout">
+
+    <div class="stepper-panel">
+      <app-stepper-panel
+        [currentStep]="currentStep"
+        (stepChange)="onStepChange($event)"
+        (startOver)="onStartOver()" />
+    </div>
+
+    <div class="form-panel">
+      <app-form-wizard
+        [currentStep]="currentStep"
+        (stepChange)="onStepChange($event)"
+        (formChange)="onFormChange()" />
+    </div>
+
+    <div class="preview-panel">
+      <app-preview-panel
+        (previewModalOpen)="openPreviewModal()" />
+    </div>
+
+  </div>
+</div>

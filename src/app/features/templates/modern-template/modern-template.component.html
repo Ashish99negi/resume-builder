@@ -1,0 +1,118 @@
+<div class="compact-resume" id="resume-preview">
+
+  <div class="resume-header">
+
+    <h1 class="name">{{ personalInfo().fullName || 'YOUR NAME' }}</h1>
+    <div class="contact-line">
+      @if (personalInfo().email) {
+        <span>{{ personalInfo().email }}</span>
+      }
+      @if (personalInfo().phone) {
+        <span>{{ personalInfo().phone }}</span>
+      }
+      @if (personalInfo().location) {
+        <span>{{ personalInfo().location }}</span>
+      }
+    </div>
+  </div>
+
+  @if (personalInfo().summary) {
+    <section class="section">
+      <h2 class="section-title">Summary</h2>
+      <p class="summary-text">{{ personalInfo().summary }}</p>
+    </section>
+  }
+
+  @if (skills().length > 0) {
+    <section class="section">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        @for (skill of skills(); track skill.id) {
+          <span class="skill-item">{{ skill.name }}</span>
+        }
+      </div>
+    </section>
+  }
+
+  @if (experience().length > 0) {
+    <section class="section">
+      <h2 class="section-title">Experience</h2>
+      @for (exp of experience(); track exp.id) {
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <strong>{{ exp.company }}</strong> | {{ exp.location }}
+              <div class="entry-position">{{ exp.position }}</div>
+            </div>
+            <div class="entry-date">{{ formatDate(exp.startDate) }} - {{ exp.current ? 'Current' : formatDate(exp.endDate) }}</div>
+          </div>
+          @if (exp.description) {
+            <ul class="bullet-list">
+              @for (point of getDescriptionPoints(exp.description); track $index) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (education().length > 0) {
+    <section class="section">
+      <h2 class="section-title">Education and Training</h2>
+      @for (edu of education(); track edu.id) {
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <strong>{{ edu.institution }}</strong> | {{ edu.location }}
+              <div class="entry-position">{{ edu.degree }} in {{ edu.field }}</div>
+            </div>
+            <div class="entry-date">{{ formatDate(edu.endDate) }}</div>
+          </div>
+        </div>
+      }
+    </section>
+  }
+
+  @if (projects().length > 0) {
+    <section class="section">
+      <h2 class="section-title">Projects</h2>
+      @for (project of projects(); track project.id) {
+        <div class="entry">
+          <div class="entry-header">
+            <strong>{{ project.name }}</strong>
+            @if (project.startDate) {
+              <div class="entry-date">{{ formatDate(project.startDate) }} - {{ project.current ? 'Present' : formatDate(project.endDate) }}</div>
+            }
+          </div>
+          @if (project.description) {
+            <p class="entry-desc">{{ project.description }}</p>
+          }
+          @if (project.technologies.length > 0) {
+            <div class="tech-tags">
+              @for (tech of project.technologies; track tech) {
+                <span class="tech-tag">{{ tech }}</span>
+              }
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (certifications().length > 0) {
+    <section class="section">
+      <h2 class="section-title">Certifications</h2>
+      @for (cert of certifications(); track cert.id) {
+        <div class="entry">
+          <div class="entry-header">
+            <strong>{{ cert.name }}</strong>
+            <div class="entry-date">{{ formatDateFull(cert.issueDate) }}</div>
+          </div>
+          <div class="entry-position">{{ cert.issuer }}</div>
+        </div>
+      }
+    </section>
+  }
+</div>

@@ -1,0 +1,19 @@
+<div class="form-section">
+  <div class="section-header">
+    <h2 class="section-title">Professional Summary</h2>
+    <p class="section-description">Write a brief summary highlighting your experience and skills</p>
+  </div>
+
+  <form [formGroup]="summaryForm" class="clean-form">
+    <div class="form-field">
+      <label class="field-label">PROFESSIONAL SUMMARY</label>
+      <textarea
+        class="field-textarea"
+        formControlName="summary"
+        rows="10"
+        maxlength="500"
+        placeholder="Write a compelling summary that highlights your key achievements and skills..."></textarea>
+      <span class="char-count">{{ getCharCount() }}/500 characters</span>
+    </div>
+  </form>
+</div>

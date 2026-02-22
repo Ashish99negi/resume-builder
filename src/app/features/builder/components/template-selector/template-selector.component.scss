@@ -1,0 +1,60 @@
+.template-selector {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+.template-select,
+.theme-select {
+  min-width: 180px;
+  margin: 0;
+
+  @media (max-width: 768px) {
+    min-width: 100%;
+  }
+}
+
+.option-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  mat-icon {
+    color: var(--theme-primary, #3b82f6);
+  }
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #e5e7eb;
+  flex-shrink: 0;
+}
+
+::ng-deep {
+  .mat-mdc-form-field {
+    .mat-mdc-text-field-wrapper {
+      background-color: white;
+    }
+  }
+
+  .mat-mdc-option {
+    .option-content,
+    .theme-option {
+      width: 100%;
+    }
+  }
+}

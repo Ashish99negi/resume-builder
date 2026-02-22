@@ -1,0 +1,126 @@
+<div class="home-container">
+
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        Create Your Professional Resume
+        <span class="highlight">In Minutes</span>
+      </h1>
+      <p class="hero-subtitle">
+        Build a stunning resume with our easy-to-use builder. Choose from multiple templates,
+        customize your design, and download as PDF.
+      </p>
+      <div class="hero-actions">
+        <button
+          mat-raised-button
+          color="primary"
+          class="cta-button"
+          (click)="navigateToBuilder()">
+          <mat-icon>create</mat-icon>
+          Create Your Resume
+        </button>
+        <!-- <button
+          mat-stroked-button
+          class="secondary-button"
+          (click)="navigateToBuilder()">
+          <mat-icon>visibility</mat-icon>
+          View Examples
+        </button> -->
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="resume-mockup">
+        <div class="mockup-header"></div>
+        <div class="mockup-content">
+          <div class="mockup-line long"></div>
+          <div class="mockup-line medium"></div>
+          <div class="mockup-line short"></div>
+          <div class="mockup-section"></div>
+          <div class="mockup-line long"></div>
+          <div class="mockup-line medium"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="section-header">
+      <h2 class="section-title">Why Choose Our Resume Builder?</h2>
+      <p class="section-subtitle">
+        Everything you need to create a professional resume
+      </p>
+    </div>
+
+    <div class="features-grid">
+      @for (feature of features; track feature.title) {
+        <mat-card class="feature-card">
+          <mat-card-content>
+            <div class="feature-icon">
+              <mat-icon>{{ feature.icon }}</mat-icon>
+            </div>
+            <h3 class="feature-title">{{ feature.title }}</h3>
+            <p class="feature-description">{{ feature.description }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </section>
+
+  <section class="templates-section">
+    <div class="section-header">
+      <h2 class="section-title">Beautiful Templates</h2>
+      <p class="section-subtitle">
+        Choose from professionally designed templates
+      </p>
+    </div>
+
+    <div class="templates-grid">
+      @for (template of templates; track template.name) {
+        <mat-card class="template-card">
+          <div class="template-preview">
+            <div class="preview-placeholder">
+              <mat-icon>description</mat-icon>
+              <span>{{ template.name }}</span>
+            </div>
+          </div>
+          <mat-card-content>
+            <h3 class="template-name">{{ template.name }}</h3>
+            <p class="template-description">{{ template.description }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2 class="cta-title">Ready to Build Your Resume?</h2>
+      <p class="cta-subtitle">
+        Start creating your professional resume now. It's free and easy!
+      </p>
+      <button
+        mat-raised-button
+        color="primary"
+        class="cta-button large"
+        (click)="navigateToBuilder()">
+        <mat-icon>rocket_launch</mat-icon>
+        Get Started Now
+      </button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        © 2024 Resume Builder. Built with Angular 17 & Material Design.
+      </p>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <span class="separator">•</span>
+        <a href="#" class="footer-link">Terms of Service</a>
+        <span class="separator">•</span>
+        <a href="#" class="footer-link">Contact</a>
+      </div>
+    </div>
+  </footer>
+</div>

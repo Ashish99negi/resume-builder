@@ -1,0 +1,131 @@
+<div class="classic-resume" id="resume-preview">
+
+  <div class="resume-header">
+    <h1 class="name">{{ personalInfo().fullName || 'Your Name' }}</h1>
+    <h2 class="title">{{ personalInfo().title || 'Your Title' }}</h2>
+
+    <div class="contact-info">
+      @if (personalInfo().email || personalInfo().phone || personalInfo().location) {
+        <div class="contact-row">
+          @if (personalInfo().email) {
+            <span>{{ personalInfo().email }}</span>
+          }
+          @if (personalInfo().phone) {
+            <span>{{ personalInfo().phone }}</span>
+          }
+          @if (personalInfo().location) {
+            <span>{{ personalInfo().location }}</span>
+          }
+        </div>
+      }
+      @if (personalInfo().linkedin || personalInfo().github || personalInfo().website) {
+        <div class="contact-row">
+          @if (personalInfo().linkedin) {
+            <span>{{ personalInfo().linkedin }}</span>
+          }
+          @if (personalInfo().github) {
+            <span>{{ personalInfo().github }}</span>
+          }
+          @if (personalInfo().website) {
+            <span>{{ personalInfo().website }}</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  @if (personalInfo().summary) {
+    <section class="section">
+      <h3 class="section-title" [style.border-color]="themeColors.primary">PROFESSIONAL SUMMARY</h3>
+      <p class="summary-text">{{ personalInfo().summary }}</p>
+    </section>
+  }
+
+  @if (experience().length > 0) {
+    <section class="section">
+      <h3 class="section-title" [style.border-color]="themeColors.primary">PROFESSIONAL EXPERIENCE</h3>
+      @for (exp of experience(); track exp.id) {
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <h4 class="entry-title">{{ exp.position }}</h4>
+              <div class="entry-company">{{ exp.company }}@if (exp.location) {<span>, {{ exp.location }}</span>}</div>
+            </div>
+            <div class="entry-date">{{ formatDate(exp.startDate) }} – {{ exp.current ? 'Present' : formatDate(exp.endDate) }}</div>
+          </div>
+          @if (exp.description) {
+            <p class="entry-description">{{ exp.description }}</p>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (education().length > 0) {
+    <section class="section">
+      <h3 class="section-title" [style.border-color]="themeColors.primary">EDUCATION</h3>
+      @for (edu of education(); track edu.id) {
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <h4 class="entry-title">{{ edu.degree }} in {{ edu.field }}</h4>
+              <div class="entry-company">{{ edu.institution }}@if (edu.location) {<span>, {{ edu.location }}</span>}</div>
+            </div>
+            <div class="entry-date">{{ formatDate(edu.startDate) }} – {{ edu.current ? 'Present' : formatDate(edu.endDate) }}</div>
+          </div>
+          @if (edu.gpa) {
+            <p class="gpa">GPA: {{ edu.gpa }}</p>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (skills().length > 0) {
+    <section class="section">
+      <h3 class="section-title" [style.border-color]="themeColors.primary">SKILLS</h3>
+      <div class="skills-list">
+
+      </div>
+    </section>
+  }
+
+  @if (projects().length > 0) {
+    <section class="section">
+      <h3 class="section-title" [style.border-color]="themeColors.primary">PROJECTS</h3>
+      @for (project of projects(); track project.id) {
+        <div class="entry">
+          <div class="entry-header">
+            <h4 class="entry-title">{{ project.name }}</h4>
+            @if (project.startDate) {
+              <div class="entry-date">{{ formatDate(project.startDate) }} – {{ project.current ? 'Present' : formatDate(project.endDate) }}</div>
+            }
+          </div>
+          @if (project.technologies.length > 0) {
+            <p class="technologies">{{ project.technologies.join(', ') }}</p>
+          }
+          @if (project.description) {
+            <p class="entry-description">{{ project.description }}</p>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (certifications().length > 0) {
+    <section class="section">
+      <h3 class="section-title" [style.border-color]="themeColors.primary">CERTIFICATIONS</h3>
+      @for (cert of certifications(); track cert.id) {
+        <div class="entry">
+          <div class="entry-header">
+            <h4 class="entry-title">{{ cert.name }}</h4>
+            <div class="entry-date">{{ formatDateFull(cert.issueDate) }}</div>
+          </div>
+          <div class="entry-company">{{ cert.issuer }}</div>
+        </div>
+      }
+    </section>
+  }
+</div>

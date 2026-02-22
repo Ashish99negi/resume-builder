@@ -1,0 +1,76 @@
+<mat-toolbar class="toolbar" color="primary">
+  <div class="toolbar-content">
+
+    <div class="toolbar-left">
+      <button
+        mat-icon-button
+        (click)="onGoHome()"
+        matTooltip="Back to Home"
+        class="home-button">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+
+      <div class="toolbar-title">
+        <mat-icon class="title-icon">description</mat-icon>
+        <span>Resume Builder</span>
+      </div>
+    </div>
+
+    <div class="toolbar-center">
+      <div class="progress-container">
+        <span class="progress-label">{{ completionPercentage }}% Complete</span>
+        <mat-progress-bar
+          mode="determinate"
+          [value]="completionPercentage"
+          class="progress-bar">
+        </mat-progress-bar>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <button
+        mat-icon-button
+        (click)="onSave()"
+        matTooltip="Save Resume"
+        class="action-button">
+        <mat-icon>save</mat-icon>
+      </button>
+
+      <button
+        mat-raised-button
+        [disabled]="isExporting"
+        (click)="onExportPDF()"
+        class="export-button">
+        <mat-icon>picture_as_pdf</mat-icon>
+        @if (isExporting) {
+          <span>Exporting...</span>
+        } @else {
+          <span>Export PDF</span>
+        }
+      </button>
+
+      <button
+        mat-icon-button
+        [matMenuTriggerFor]="menu"
+        matTooltip="More Options"
+        class="action-button">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="onPrint()">
+          <mat-icon>print</mat-icon>
+          <span>Print</span>
+        </button>
+        <button mat-menu-item (click)="onSave()">
+          <mat-icon>save</mat-icon>
+          <span>Save</span>
+        </button>
+        <button mat-menu-item (click)="onClear()">
+          <mat-icon>delete</mat-icon>
+          <span>Clear All</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</mat-toolbar>

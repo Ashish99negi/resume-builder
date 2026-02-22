@@ -1,0 +1,69 @@
+<div class="form-panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Build Your Resume</h2>
+    <p class="panel-subtitle">Fill in your information below</p>
+  </div>
+
+  <mat-accordion multi>
+
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon class="section-icon">person</mat-icon>
+          <span class="section-title">Personal Information</span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <app-personal-info (formChange)="onFormChange()"></app-personal-info>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon class="section-icon">work</mat-icon>
+          <span class="section-title">Work Experience</span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <app-experience-form (formChange)="onFormChange()"></app-experience-form>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon class="section-icon">school</mat-icon>
+          <span class="section-title">Education</span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <app-education-form (formChange)="onFormChange()"></app-education-form>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon class="section-icon">stars</mat-icon>
+          <span class="section-title">Skills</span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <app-skills-form (formChange)="onFormChange()"></app-skills-form>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon class="section-icon">code</mat-icon>
+          <span class="section-title">Projects</span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <app-projects-form (formChange)="onFormChange()"></app-projects-form>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon class="section-icon">verified</mat-icon>
+          <span class="section-title">Certifications</span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <app-certifications-form (formChange)="onFormChange()"></app-certifications-form>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>

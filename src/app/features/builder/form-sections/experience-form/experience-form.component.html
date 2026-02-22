@@ -1,0 +1,116 @@
+<div class="form-section">
+  <div class="section-header">
+    <h2 class="section-title">Tell us about your work experience</h2>
+    <p class="section-description">Include your 2-3 most recent positions. Focus on achievements and impact.</p>
+  </div>
+
+  @if (experiences.length === 0) {
+    <div class="empty-prompt">
+      <p>No experience added yet. Click "Add Experience" to get started.</p>
+    </div>
+  }
+
+  @for (experience of experiences; track experience.id) {
+    <div class="experience-entry">
+      <div class="entry-header-bar">
+        <span class="entry-number">Experience #{{ $index + 1 }}</span>
+        <button
+          class="remove-entry-btn"
+          (click)="removeExperience(experience.id)"
+          type="button">
+          Remove
+        </button>
+      </div>
+
+      <form [formGroup]="getForm(experience.id)" class="clean-form">
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">JOB TITLE *</label>
+            <input
+              type="text"
+              class="field-input"
+              formControlName="position"
+              placeholder="Software Engineer">
+            @if (getForm(experience.id).get('position')?.touched && getForm(experience.id).get('position')?.hasError('required')) {
+              <span class="field-error">Job title is required</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="field-label">COMPANY *</label>
+            <input
+              type="text"
+              class="field-input"
+              formControlName="company"
+              placeholder="Tech Corp">
+            @if (getForm(experience.id).get('company')?.touched && getForm(experience.id).get('company')?.hasError('required')) {
+              <span class="field-error">Company is required</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="field-label">LOCATION</label>
+            <input
+              type="text"
+              class="field-input"
+              formControlName="location"
+              placeholder="San Francisco, CA">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">START DATE *</label>
+            <input
+              type="month"
+              class="field-input"
+              [value]="formatDateForInput(experience.startDate)"
+              (change)="onDateChange(experience.id, 'startDate', $event)">
+          </div>
+
+          <div class="form-field">
+            <label class="field-label">END DATE</label>
+            <input
+              type="month"
+              class="field-input"
+              [value]="formatDateForInput(experience.endDate)"
+              (change)="onDateChange(experience.id, 'endDate', $event)"
+              [disabled]="getForm(experience.id).get('current')?.value">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="checkbox-field">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                class="checkbox-input"
+                formControlName="current">
+              <span>I currently work here</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="field-label">DESCRIPTION</label>
+            <textarea
+              class="field-textarea"
+              formControlName="description"
+              rows="4"
+              maxlength="500"
+              placeholder="Describe your key responsibilities and achievements..."></textarea>
+            <span class="char-count">{{ getCharacterCount(experience.id, 'description') }}/500</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  }
+
+  <button class="add-entry-btn" (click)="addExperience()" type="button">
+    + Add Experience
+  </button>
+</div>

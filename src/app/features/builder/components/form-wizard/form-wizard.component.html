@@ -1,0 +1,55 @@
+<div class="form-wizard-container">
+
+  <div class="form-content">
+    @switch (currentStep) {
+      @case ('personal') {
+        <app-personal-info-form (formChange)="onFormChange()" (validityChange)="onValidityChange($event)"></app-personal-info-form>
+      }
+      @case ('experience') {
+        <app-experience-form (formChange)="onFormChange()" (validityChange)="onValidityChange($event)"></app-experience-form>
+      }
+      @case ('skills') {
+        <app-skills-form (formChange)="onFormChange()"></app-skills-form>
+      }
+      @case ('education') {
+        <app-education-form (formChange)="onFormChange()" (validityChange)="onValidityChange($event)"></app-education-form>
+      }
+      @case ('projects') {
+        <app-projects-form (formChange)="onFormChange()" (validityChange)="onValidityChange($event)"></app-projects-form>
+      }
+      @case ('summary') {
+        <app-summary-form (formChange)="onFormChange()"></app-summary-form>
+      }
+    }
+  </div>
+
+  <div class="form-footer">
+    <button
+      mat-stroked-button
+      class="nav-button back-button"
+      (click)="goToPreviousStep()"
+      [disabled]="isFirstStep()">
+      Back
+    </button>
+
+    @if (isLastStep()) {
+      <button
+        mat-raised-button
+        color="primary"
+        class="nav-button download-button"
+        (click)="downloadPDF()">
+        <mat-icon>download</mat-icon>
+        Download PDF
+      </button>
+    } @else {
+      <button
+        mat-raised-button
+        color="primary"
+        class="nav-button continue-button"
+        [disabled]="!isStepValid"
+        (click)="goToNextStep()">
+        Continue
+      </button>
+    }
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="preview-modal-container">
+
+  <div class="modal-header">
+    <h2 class="modal-title">Resume Preview</h2>
+    <div class="modal-actions">
+      <button mat-raised-button color="primary" (click)="downloadPDF()">
+        <mat-icon>download</mat-icon>
+        Download PDF
+      </button>
+      <button mat-icon-button (click)="close()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="modal-content">
+    <div class="resume-wrapper" id="modal-resume-preview">
+      @switch (resumeStore.selectedTemplate()) {
+        @case ('modern') {
+          <app-modern-template></app-modern-template>
+        }
+        @case ('classic') {
+          <app-classic-template></app-classic-template>
+        }
+        @case ('minimal') {
+          <app-minimal-template></app-minimal-template>
+        }
+        @case ('creative') {
+          <app-creative-template></app-creative-template>
+        }
+        @case ('professional') {
+          <app-professional-template></app-professional-template>
+        }
+        @case ('executive') {
+          <app-executive-template></app-executive-template>
+        }
+        @case ('developer') {
+          <app-developer-template></app-developer-template>
+        }
+        @case ('compact') {
+          <app-compact-template></app-compact-template>
+        }
+        @case ('timeline') {
+          <app-timeline-template></app-timeline-template>
+        }
+        @default {
+          <app-modern-template></app-modern-template>
+        }
+      }
+    </div>
+  </div>
+</div>

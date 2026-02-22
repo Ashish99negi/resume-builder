@@ -1,0 +1,139 @@
+<div class="form-section">
+  <div class="section-header">
+    <h2 class="section-title">Tell us about your education</h2>
+    <p class="section-description">Include your degree, major, university, and graduation date.</p>
+  </div>
+
+  @if (educationList.length === 0) {
+    <div class="empty-prompt">
+      <p>No education added yet. Click "Add Education" to get started.</p>
+    </div>
+  }
+
+  @for (education of educationList; track education.id) {
+    <div class="education-entry">
+      <div class="entry-header-bar">
+        <span class="entry-number">Education #{{ $index + 1 }}</span>
+        <button
+          class="remove-entry-btn"
+          (click)="removeEducation(education.id)"
+          type="button">
+          Remove
+        </button>
+      </div>
+
+      <form [formGroup]="getForm(education.id)" class="clean-form">
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">DEGREE *</label>
+            <input
+              type="text"
+              class="field-input"
+              formControlName="degree"
+              placeholder="Bachelor of Science">
+            @if (getForm(education.id).get('degree')?.touched && getForm(education.id).get('degree')?.hasError('required')) {
+              <span class="field-error">Degree is required</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="field-label">FIELD OF STUDY *</label>
+            <input
+              type="text"
+              class="field-input"
+              formControlName="field"
+              placeholder="Computer Science">
+            @if (getForm(education.id).get('field')?.touched && getForm(education.id).get('field')?.hasError('required')) {
+              <span class="field-error">Field of study is required</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="field-label">SCHOOL *</label>
+            <input
+              type="text"
+              class="field-input"
+              formControlName="institution"
+              placeholder="University Name">
+            @if (getForm(education.id).get('institution')?.touched && getForm(education.id).get('institution')?.hasError('required')) {
+              <span class="field-error">School is required</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">LOCATION</label>
+            <input
+              type="text"
+              class="field-input"
+              formControlName="location"
+              placeholder="Boston, MA">
+          </div>
+
+          <div class="form-field">
+            <label class="field-label">GPA (OPTIONAL)</label>
+            <input
+              type="text"
+              class="field-input"
+              formControlName="gpa"
+              placeholder="3.8/4.0">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">START DATE *</label>
+            <input
+              type="month"
+              class="field-input"
+              [value]="formatDateForInput(education.startDate)"
+              (change)="onDateChange(education.id, 'startDate', $event)">
+          </div>
+
+          <div class="form-field">
+            <label class="field-label">END DATE</label>
+            <input
+              type="month"
+              class="field-input"
+              [value]="formatDateForInput(education.endDate)"
+              (change)="onDateChange(education.id, 'endDate', $event)"
+              [disabled]="getForm(education.id).get('current')?.value">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="checkbox-field">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                class="checkbox-input"
+                formControlName="current">
+              <span>I currently study here</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="field-label">DESCRIPTION (OPTIONAL)</label>
+            <textarea
+              class="field-textarea"
+              formControlName="description"
+              rows="3"
+              maxlength="300"
+              placeholder="Relevant coursework, honors, activities..."></textarea>
+            <span class="char-count">{{ getCharacterCount(education.id, 'description') }}/300</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  }
+
+  <button class="add-entry-btn" (click)="addEducation()" type="button">
+    + Add Education
+  </button>
+</div>

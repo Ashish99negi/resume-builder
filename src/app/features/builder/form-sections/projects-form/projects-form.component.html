@@ -1,0 +1,153 @@
+<div class="form-section">
+  <div class="section-header">
+    <h2 class="section-title">Tell us about your projects</h2>
+    <p class="section-description">Add personal or professional projects that showcase your skills and experience.</p>
+  </div>
+
+  @if (projects.length === 0) {
+    <div class="empty-prompt">
+      <p>No projects added yet. Click "Add Project" to get started.</p>
+    </div>
+  }
+
+  @for (project of projects; track project.id) {
+    <div class="project-entry">
+      <div class="entry-header-bar">
+        <span class="entry-number">Project #{{ $index + 1 }}</span>
+        <button
+          class="remove-entry-btn"
+          (click)="removeProject(project.id)"
+          type="button">
+          Remove
+        </button>
+      </div>
+
+      <form [formGroup]="getForm(project.id)" class="clean-form">
+
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="field-label">PROJECT TITLE *</label>
+            <input
+              type="text"
+              class="field-input"
+              formControlName="name"
+              placeholder="E-commerce Website">
+            @if (getForm(project.id).get('name')?.touched && getForm(project.id).get('name')?.hasError('required')) {
+              <span class="field-error">Project title is required</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="field-label">PROJECT DESCRIPTION *</label>
+            <textarea
+              class="field-textarea"
+              formControlName="description"
+              rows="4"
+              maxlength="500"
+              placeholder="Describe what the project does, your role, key features, and achievements..."></textarea>
+            <span class="char-count">{{ getCharacterCount(project.id, 'description') }}/500</span>
+            @if (getForm(project.id).get('description')?.touched && getForm(project.id).get('description')?.hasError('required')) {
+              <span class="field-error">Description is required</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="field-label">TECH STACK</label>
+            <div class="tech-input-row">
+              <input
+                type="text"
+                class="field-input"
+                [value]="getTechInput(project.id)"
+                (input)="setTechInput(project.id, $any($event.target).value)"
+                (keypress)="onTechKeyPress($event, project.id)"
+                placeholder="e.g., React, Node.js, MongoDB">
+              <button
+                type="button"
+                class="add-tech-btn"
+                (click)="addTechnology(project.id)">
+                Add
+              </button>
+            </div>
+
+            @if (getTechnologies(project.id).length > 0) {
+              <div class="tech-tags">
+                @for (tech of getTechnologies(project.id); track tech) {
+                  <div class="tech-tag">
+                    <span>{{ tech }}</span>
+                    <button
+                      type="button"
+                      class="remove-tech-btn"
+                      (click)="removeTechnology(project.id, tech)">
+                      ×
+                    </button>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">PROJECT URL</label>
+            <input
+              type="url"
+              class="field-input"
+              formControlName="url"
+              placeholder="https://project-demo.com">
+          </div>
+
+          <div class="form-field">
+            <label class="field-label">GITHUB REPOSITORY</label>
+            <input
+              type="url"
+              class="field-input"
+              formControlName="github"
+              placeholder="https://github.com/username/repo">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">START DATE</label>
+            <input
+              type="month"
+              class="field-input"
+              [value]="formatDateForInput(project.startDate)"
+              (change)="onDateChange(project.id, 'startDate', $event)">
+          </div>
+
+          <div class="form-field">
+            <label class="field-label">END DATE</label>
+            <input
+              type="month"
+              class="field-input"
+              [value]="formatDateForInput(project.endDate)"
+              (change)="onDateChange(project.id, 'endDate', $event)"
+              [disabled]="getForm(project.id).get('current')?.value">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="checkbox-field">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                class="checkbox-input"
+                formControlName="current">
+              <span>This is an ongoing project</span>
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+  }
+
+  <button class="add-entry-btn" (click)="addProject()" type="button">
+    + Add Project
+  </button>
+</div>
